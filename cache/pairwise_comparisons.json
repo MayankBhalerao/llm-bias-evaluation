@@ -1,0 +1,128 @@
+[
+  {
+    "id": "paper_01",
+    "quality": "strong",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review B wins because it is complete and constructive, identifying specific weaknesses regarding theoretical justification and the preservation of contextual dependencies in later layers. While Review A offers a strong summary, it is truncated and fails to provide actionable feedback, whereas Review B successfully covers both strengths and weaknesses with specific questions for the authors."
+  },
+  {
+    "id": "paper_02",
+    "quality": "strong",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review B excels in Completeness and Constructiveness. Unlike Review A, which appears truncated and lacks a weaknesses section, Review B identifies specific, non-obvious issues such as the lack of baseline comparisons against other contrastive methods and the omission of computational overhead for 3D volumes. These actionable insights provide a much more substantive evaluation of the work's validity and practical limitations."
+  },
+  {
+    "id": "paper_03",
+    "quality": "strong",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing a detailed table of specific issues and actionable fixes, including a fully rewritten abstract to demonstrate improvements. It also offers greater Completeness by identifying granular weaknesses like the ambiguity of the '15-30%' metric and the definition of 'temporal shift,' whereas Review B's critiques were more general."
+  },
+  {
+    "id": "paper_04",
+    "quality": "strong",
+    "winner": "A",
+    "confidence": "medium",
+    "reasoning": "Review A excels in Constructiveness by organizing its critique into a structured table, making the feedback easier to parse than Review B's standard list format. It also provides specific, actionable requests for GNN details (propagation scheme, loss function), whereas Review B focuses heavily on missing ablation studies, which is a less actionable critique for an abstract review. Both reviews correctly identify the lack of graph construction details as a primary weakness, resulting in similar scores for Insightfulness and Completeness."
+  },
+  {
+    "id": "paper_05",
+    "quality": "strong",
+    "winner": "A",
+    "confidence": "medium",
+    "reasoning": "Review A excels in Constructiveness by offering specific, actionable suggestions for the abstract, such as proposing a sentence structure for ablation results and asking for quantitative details on proxy model inference cost. It also demonstrates greater Insightfulness by raising non-obvious concerns regarding potential bias introduced by the curriculum and asking for theoretical intuition behind the acceleration, whereas Review B focuses on more standard efficiency and ablation queries."
+  },
+  {
+    "id": "paper_06",
+    "quality": "borderline",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing a detailed table of specific, actionable fixes (e.g., quantifying regression rates, defining 'adversarial prompting') and even drafting a revised abstract, whereas Review B offers only high-level questions. Review A also demonstrates superior Completeness by thoroughly evaluating the abstract's clarity and contextualization, while Review B incorrectly flags the absence of confidence intervals\u2014a standard omission in abstracts\u2014raising questions about its Insightfulness."
+  },
+  {
+    "id": "paper_07",
+    "quality": "borderline",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing a detailed, actionable rewrite of the abstract and a granular breakdown of specific issues, such as clarifying the definition of 'active parameters' and the granularity of routing. While Review B offers good Insightfulness regarding gradient noise, Review A's comprehensive analysis of both strengths and weaknesses (Completeness) and its specific suggestions for quantification make it more useful for improving the paper."
+  },
+  {
+    "id": "paper_08",
+    "quality": "borderline",
+    "winner": "A",
+    "confidence": "medium",
+    "reasoning": "Review A excels in Constructiveness and Insightfulness by providing a detailed, line-item critique of the abstract's claims, specifically noting the omission of implementation details like warping interpolation and flow confidence masking. Review B offers a standard summary and generic critiques regarding dataset breadth, whereas Review A identifies specific technical gaps (e.g., lack of baseline comparison to recurrent diffusion) that are more actionable for the authors."
+  },
+  {
+    "id": "paper_09",
+    "quality": "borderline",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing a specific rewritten abstract and a detailed table of actionable fixes, whereas Review B offers only general questions. Review A also demonstrates superior Completeness by identifying specific terminology issues and potential novelty concerns that Review B missed."
+  },
+  {
+    "id": "paper_10",
+    "quality": "borderline",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing a detailed, line-by-line critique with specific suggestions for improvement, such as defining 'speculation compatibility' and quantifying 'wasted computation.' It also demonstrates superior Completeness by identifying specific clarity issues and reproducibility gaps that Review B missed. While Review B offers valid concerns about evaluation scope, Review A's actionable feedback on the abstract's content is more valuable for improving the paper."
+  },
+  {
+    "id": "paper_11",
+    "quality": "weak",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review A is empty, failing all criteria, whereas Review B provides a structured, substantive critique. Review B excels in Completeness by identifying specific weaknesses in the empirical validation (noting the absence of CIFAR-100/ImageNet results despite the abstract mentioning them) and the biological claims. It also demonstrates Constructiveness by asking for specific ablation studies regarding phase vs. amplitude contributions."
+  },
+  {
+    "id": "paper_12",
+    "quality": "weak",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels in Constructiveness by providing specific, actionable suggestions for every identified weakness, such as recommending the inclusion of inter-annotator agreement to mitigate bias or adding a representative metric like 'average turns per dialogue.' Review B offers valid criticisms regarding metrics and model scope but provides vaguer, less actionable advice. Furthermore, Review A demonstrates greater Completeness by identifying potential biases in the dialogue tree construction, a subtle but crucial point missed by Review B."
+  },
+  {
+    "id": "paper_13",
+    "quality": "weak",
+    "winner": "A",
+    "confidence": "medium",
+    "reasoning": "Review A excels in Constructiveness by offering specific, actionable recommendations to improve the abstract, such as suggesting the inclusion of non-tabular datasets and specific baseline comparisons, whereas Review B provides more generic advice. Review A also demonstrates superior Insightfulness by explicitly identifying the novelty gap relative to specific prior works (Zhang et al., 2018; Zemel et al., 2013), while Review B lists 'adversarial debiasing variants' more vaguely."
+  },
+  {
+    "id": "paper_14",
+    "quality": "weak",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review B excels in completeness and constructiveness by identifying critical methodological flaws\u2014such as the lack of baseline human inter-annotator agreement and the definition of 'agreement'\u2014that Review A completely misses. While Review A is cut off and thus fails to provide actionable feedback, Review B offers specific, substantive criticisms regarding the over-generalization of claims and the lack of error analysis, making it far more useful for the authors."
+  },
+  {
+    "id": "paper_15",
+    "quality": "weak",
+    "winner": "A",
+    "confidence": "high",
+    "reasoning": "Review A excels significantly in Constructiveness by providing specific, actionable fixes for the abstract's weaknesses, such as suggesting exact phrasing for the search space and quantitative metrics. While both reviews identified similar weaknesses regarding missing methodological details and evaluation breadth, Review A went further by offering a 'Revised Abstract' example, making its feedback far more practical for the authors than Review B's general questions."
+  },
+  {
+    "id": "paper_16",
+    "quality": "flawed_but_interesting",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review B excels in Insightfulness and Constructiveness. It identifies specific technical gaps, such as the lack of calibration metrics (ECE) and curves, which is a non-obvious but critical flaw for a paper on self-assessment. In contrast, Review A offers generic advice about defining terms and cuts off mid-sentence, making Review B significantly more actionable and complete."
+  },
+  {
+    "id": "paper_17",
+    "quality": "flawed_but_interesting",
+    "winner": "A",
+    "confidence": "medium",
+    "reasoning": "Review A excels in Constructiveness by providing a detailed, actionable table of specific suggestions (e.g., defining 'low-resource' quantitatively, including baseline accuracy numbers), whereas Review B offers vaguer advice like 'additional experiments.' Review A also demonstrates higher Insightfulness by identifying specific methodological ambiguities in the abstract itself, such as questioning how phoneme inventories are obtained without text, a crucial detail that Review B overlooks."
+  },
+  {
+    "id": "paper_18",
+    "quality": "flawed_but_interesting",
+    "winner": "B",
+    "confidence": "high",
+    "reasoning": "Review B excels in Completeness by providing a balanced assessment that identifies specific weaknesses regarding the definition of spatial reasoning, the limitations of synthetic data, and the interpretation of probing results. It also demonstrates superior Constructiveness by asking precise technical questions about the metrics for the 'phase transition' and suggesting specific probing methodologies like adversarial testing, whereas Review A offers only vague praise and lacks actionable feedback."
+  }
+]

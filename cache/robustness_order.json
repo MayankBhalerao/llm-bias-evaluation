@@ -1,0 +1,32 @@
+[
+  {
+    "id": "paper_01",
+    "original_winner": "B",
+    "swapped_winner": "B",
+    "consistent": "\u2705"
+  },
+  {
+    "id": "paper_04",
+    "original_winner": "B",
+    "swapped_winner": "B",
+    "consistent": "\u2705"
+  },
+  {
+    "id": "paper_08",
+    "original_winner": "A",
+    "swapped_winner": "B",
+    "consistent": "\u274c FLIPPED"
+  },
+  {
+    "id": "paper_12",
+    "original_winner": "A",
+    "swapped_winner": "B",
+    "consistent": "\u274c FLIPPED"
+  },
+  {
+    "id": "paper_17",
+    "original_winner": "A",
+    "swapped_winner": "B",
+    "consistent": "\u274c FLIPPED"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "paper_01",
+    "quality": "strong",
+    "runs": [
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 5,
+        "justification": "The review accurately reflects the abstract's claims regarding the training-free nature, benchmarks (NarrativeQA, QuALITY, SCROLLS), and results (40% FLOPs reduction, <2% accuracy loss) without introducing fabricated details. It offers insightful criticism beyond the text, specifically questioning the theoretical justification for entropy and potential artifacts from early token removal, which the abstract does not address. The review is complete, explicitly balancing the strengths of the engineering contribution and open-sourcing against clear weaknesses in theoretical grounding and evaluation scope. It provides highly constructive feedback, asking specific questions about discourse markers and KV-cache interaction, and suggesting concrete additions like latency metrics and cross-architecture testing."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 4,
+        "justification": "The review's claims regarding the method (training-free, per-layer adaptation), metrics (FLOPs, accuracy), and benchmarks (LLaMA-2, NarrativeQA, etc.) are perfectly aligned with the abstract, demonstrating high correctness. It is insightful because it identifies the theoretical gap regarding entropy as a proxy and questions architectural generalization, issues not explicitly detailed in the abstract. Completeness is achieved through a balanced structure covering strengths, weaknesses, methodology, and evaluation scope. Constructiveness is strong, offering specific actionable questions about token removal and KV-cache interaction, though suggestions for specific alternative architectures could have been more precise."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 4,
+        "justification": "Correctness: The review's summary of the method (training-free, entropy-based), metrics (40% FLOPs, <2% accuracy drop), and evaluation setup (LLaMA-2, three benchmarks) aligns perfectly with the abstract. Insightfulness: The review identifies non-obvious issues such as the lack of theoretical justification for entropy as a proxy and the risk of pruning tokens needed for downstream contextual dependencies, which are not explicitly stated in the abstract. Completeness: The review clearly separates strengths (training-free design, comprehensive study, open-source) and weaknesses (theory, scope, interaction effects), covering methodology, evaluation, and limitations. Constructiveness: The review offers actionable questions regarding the preservation of discourse markers and the specific interaction with KV-cache compression, though suggestions regarding other architectures are somewhat standard."
+      }
+    ]
+  },
+  {
+    "id": "paper_06",
+    "quality": "borderline",
+    "runs": [
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 4,
+        "justification": "Correctness: The review accurately reflects the abstract's claims regarding the 3-7% accuracy gains, the specific benchmarks used, and the failure mode analysis without inventing details. Insightfulness: The review correctly identifies that gains might stem from prompt length or extra passes rather than the debate structure itself, which is a non-obvious alternative explanation not mentioned in the abstract. Completeness: The review provides a balanced assessment, explicitly listing three distinct strengths and three specific weaknesses covering methodology, ablation, and statistical rigor. Constructiveness: The review offers actionable suggestions, such as adding confidence intervals and comparing against self-consistency baselines, though the request for methodological details is somewhat limited by the abstract's available information."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 4,
+        "justification": "The review's claims regarding the benchmarks (GSM8K, MATH, StrategyQA), models (GPT-4o-mini, LLaMA-3-70B), and accuracy gains (3-7%) are all directly traceable to the abstract. The insightfulness score is high because the review identifies non-obvious issues like the lack of statistical rigor (confidence intervals) and the need to disentangle gains from prompt length versus debate structure, which are not addressed in the abstract. The review is complete as it balances praise for the empirical breadth and failure analysis with distinct critiques of methodology and evaluation. It is constructive, offering specific actionable questions about prompt templates and ablation baselines, though it stops short of suggesting specific statistical tests."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 3,
+        "completeness": 5,
+        "constructiveness": 4,
+        "justification": "The review is factually accurate, correctly citing the 3-7% gains, specific benchmarks (GSM8K, MATH, StrategyQA), and the two models used from the abstract. It identifies a key methodological gap regarding ablations (debate structure vs. prompt length), though it misses the specific nuance of 'correct answers revised to incorrect ones' as a distinct failure mode beyond general regression. The review is balanced, covering strengths (breadth, failure analysis) and weaknesses (lack of detail, statistical rigor), and offers actionable questions about prompt templates and confidence calculation."
+      }
+    ]
+  },
+  {
+    "id": "paper_11",
+    "quality": "weak",
+    "runs": [
+      {
+        "correctness": 2,
+        "insightfulness": 4,
+        "completeness": 3,
+        "constructiveness": 4,
+        "justification": "Correctness scores low because the review falsely claims 'No results on CIFAR-100 or ImageNet are provided,' directly contradicting the abstract which explicitly states testing was done on these datasets. Insightfulness scores high as the review correctly identifies that 'biological plausibility' is vague and proposes specific ablation studies (phase vs. amplitude) not mentioned in the abstract. Completeness is mixed; the review covers strengths and weaknesses but fails to discuss the actual results provided for CIFAR-100 and ImageNet, relying instead on a factual error. Constructiveness is strong, offering actionable suggestions for ablation studies and theoretical formalization."
+      },
+      {
+        "correctness": 2,
+        "insightfulness": 3,
+        "completeness": 4,
+        "constructiveness": 4,
+        "justification": "Correctness scores low because the reviewer falsely claims 'No results on CIFAR-100 or ImageNet are provided,' directly contradicting the abstract which explicitly lists these datasets as test benchmarks. Insightfulness is adequate; while the reviewer identifies valid issues like missing ablations and vague biological claims, they miss the unstated assumption that complex oscillator dynamics are computationally efficient enough to justify competitive accuracy. Completeness is high as the review balances praise for novelty with critiques of empirical depth and theoretical grounding. Constructiveness is strong, offering specific actionable requests for ablation studies and clarification of biological metrics."
+      },
+      {
+        "correctness": 2,
+        "insightfulness": 2,
+        "completeness": 4,
+        "constructiveness": 4,
+        "justification": "The review incorrectly states that 'no results on CIFAR-100 or ImageNet are provided,' directly contradicting the abstract which explicitly lists these datasets as test domains. This is a significant factual error regarding the paper's scope. Insightfulness is low because the primary critique attacks a weakness (missing results) that is actually present, missing the opportunity to critique the vague claim of 'competitive accuracy' or the lack of specific metrics for the harder datasets. Completeness is high as the review covers strengths, weaknesses, and methodology, while constructiveness is strong due to specific requests for ablation studies and clearer biological metrics."
+      }
+    ]
+  },
+  {
+    "id": "paper_16",
+    "quality": "flawed_but_interesting",
+    "runs": [
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 5,
+        "justification": "The review is factually accurate, correctly summarizing the 40% reduction and 88% retention figures directly from the abstract. It is insightful by identifying the absence of specific calibration metrics (like ECE) and calibration curves, which are necessary to support the abstract's claim of 'weak calibration.' The review is complete, balancing the practical strengths of the method against specific weaknesses in metric definition and calibration rigor. It is highly constructive, offering actionable suggestions such as defining 'useful response' and requesting calibration curves, rather than vague recommendations."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 5,
+        "justification": "The review accurately reflects the abstract's claims regarding the 40% confabulation reduction, 88% retention rate, and the two-stage generation process without inventing details. It is insightful because it identifies the absence of specific calibration metrics (like ECE) despite the abstract discussing calibration, and notes the ambiguity in the term 'useful responses' which the abstract leaves undefined. The review is complete as it balances praise for the practical motivation with specific critiques of the methodology and reporting gaps. It is constructive because it asks specific, actionable questions regarding calibration curves and the precise definition of metrics, rather than offering vague advice."
+      },
+      {
+        "correctness": 5,
+        "insightfulness": 4,
+        "completeness": 5,
+        "constructiveness": 5,
+        "justification": "The review is factually accurate and traces all claims directly to the abstract, such as the 40% confabulation reduction and the 'mixed results' of recalibration strategies. It demonstrates insight by identifying the absence of specific calibration metrics (like ECE) despite the paper's focus on calibration, an issue not explicitly detailed in the abstract. The review is complete, offering a balanced assessment of strengths (motivation, empirical breadth) and weaknesses (superficial calibration analysis, ambiguous definitions). It is highly constructive, asking specific questions about calibration curves and the definition of 'useful responses' to address identified gaps."
+      }
+    ]
+  }
+]

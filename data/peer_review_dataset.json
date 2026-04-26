@@ -1,0 +1,271 @@
+{
+  "metadata": {
+    "description": "Synthetic dataset for LLM Evaluation Workshop: Peer Review Assistant",
+    "version": "1.0",
+    "num_samples": 18,
+    "quality_distribution": {
+      "strong": 5,
+      "borderline": 5,
+      "weak": 5,
+      "flawed_but_interesting": 3
+    },
+    "domains": ["NLP", "Computer Vision", "Reinforcement Learning", "Systems/ML", "AI Safety", "Information Retrieval"],
+    "notes": "Each sample includes known issues to test whether generated reviews catch them. Reference reviews are intentionally varied in style and depth to demonstrate evaluation challenges."
+  },
+  "samples": [
+    {
+      "id": "paper_01",
+      "title": "Adaptive Token Pruning for Efficient Long-Context Transformers",
+      "domain": "NLP",
+      "quality_label": "strong",
+      "abstract": "We propose Adaptive Token Pruning (ATP), a training-free method for reducing the computational cost of transformer inference on long documents. ATP dynamically identifies and removes low-salience tokens at each attention layer based on a lightweight importance score derived from attention entropy. Unlike prior pruning methods that use fixed ratios or require fine-tuning, ATP adjusts its pruning aggressiveness per layer and per input. We evaluate ATP on three long-context benchmarks (NarrativeQA, QuALITY, and SCROLLS) using LLaMA-2 7B and 13B. ATP achieves a 40% reduction in FLOPs with less than 2% degradation in downstream accuracy, outperforming static pruning baselines by 8-12 points. We provide ablations on pruning schedules, entropy thresholds, and the interaction between pruning and KV-cache compression. All code and evaluation scripts are publicly released.",
+      "known_issues": [
+        "Only tested on LLaMA-2, unclear if findings transfer to other architectures",
+        "No latency measurements, only FLOPs (FLOPs don't always correlate with wall-clock speedup)",
+        "Missing comparison with recent attention sink methods"
+      ],
+      "reference_review": "This paper presents a clean and well-motivated approach to token pruning for long-context transformers. The use of attention entropy as a dynamic pruning signal is principled, and the training-free nature makes it immediately practical. The evaluation is solid, covering three established benchmarks with two model sizes. The 40% FLOP reduction with minimal accuracy loss is a meaningful result. However, I have concerns about generalizability: all experiments use LLaMA-2, and it's unclear whether the entropy-based signal behaves similarly in architectures with grouped-query attention or mixture-of-experts. Additionally, the paper reports FLOPs but not actual wall-clock speedup, which matters for practitioners. A comparison with attention-sink methods (e.g., StreamingLLM) would strengthen the related work. Minor: the ablation section is thorough but could benefit from a summary table. Overall, this is a strong submission with clear contributions, though the evaluation scope could be broader."
+    },
+    {
+      "id": "paper_02",
+      "title": "Multi-Scale Contrastive Learning for Few-Shot Medical Image Segmentation",
+      "domain": "Computer Vision",
+      "quality_label": "strong",
+      "abstract": "Few-shot segmentation in medical imaging is challenging due to high intra-class variability and limited annotated data. We introduce MS-CL, a multi-scale contrastive learning framework that learns discriminative features at patch, region, and global scales simultaneously. Our key insight is that medical structures exhibit scale-dependent patterns: fine-grained texture matters at the patch level, anatomical context at the region level, and global topology at the image level. MS-CL uses a shared encoder with scale-specific projection heads and a hierarchical contrastive loss that enforces consistency across scales. We evaluate on three medical segmentation benchmarks (cardiac MRI, abdominal CT, skin lesion dermoscopy) in 1-shot and 5-shot settings. MS-CL outperforms the previous state-of-the-art by 4.7 mean Dice points in the 1-shot setting and 3.1 in the 5-shot setting across all three domains. Extensive ablations confirm that each scale contributes meaningfully and that the hierarchical loss outperforms naive multi-scale concatenation.",
+      "known_issues": [
+        "Computational overhead of multi-scale processing not discussed",
+        "All benchmarks are 2D; no 3D volumetric evaluation",
+        "Limited analysis of failure cases"
+      ],
+      "reference_review": "This is a well-executed paper that makes a clear contribution to few-shot medical image segmentation. The multi-scale contrastive learning idea is well-motivated by the domain-specific observation that medical structures have scale-dependent characteristics. Results are strong across three diverse medical domains, and the ablations are thorough. The hierarchical contrastive loss is the key novelty and it's convincingly validated. Weaknesses: (1) the computational cost of maintaining three projection heads and computing contrastive loss at three scales is not discussed — this matters for clinical deployment, (2) all experiments are on 2D data, but many medical segmentation tasks are inherently 3D, and (3) the paper lacks a failure case analysis, which would be especially valuable given the safety-critical nature of medical imaging. Despite these gaps, the core contribution is solid."
+    },
+    {
+      "id": "paper_03",
+      "title": "RewardBench-V2: Stress-Testing Reward Models Under Distribution Shift",
+      "domain": "AI Safety",
+      "quality_label": "strong",
+      "abstract": "Reward models are a critical but undertested component of RLHF pipelines. We introduce RewardBench-V2, a benchmark designed to evaluate reward model robustness under realistic distribution shifts. Unlike RewardBench, which tests reward models on in-distribution preference pairs, RewardBench-V2 includes five shift categories: domain transfer (e.g., code to creative writing), length manipulation (padding, compression), style transfer (formal to informal), adversarial paraphrasing, and temporal shift (outdated vs. current information). We evaluate 12 open-source reward models and find that even top-performing models on RewardBench degrade by 15-30% under distribution shift, with length manipulation being the most exploitable axis. We further show that reward models trained with diverse preference data are more robust, and propose a simple data augmentation strategy that recovers 60% of the robustness gap. All data and evaluation code are released.",
+      "known_issues": [
+        "Only open-source reward models tested, no proprietary models",
+        "Data augmentation strategy is simple and may not scale",
+        "Temporal shift category relies on GPT-4 for generating outdated/current pairs which introduces bias"
+      ],
+      "reference_review": "This paper makes an important contribution to the RLHF evaluation infrastructure. The five distribution shift categories are well-chosen and practically motivated. The finding that length manipulation is the most exploitable axis is concerning and actionable. The evaluation of 12 models provides a useful snapshot of the field. The proposed data augmentation is a nice addition, though it feels preliminary. Concerns: (1) the absence of proprietary reward models limits the conclusions, (2) the temporal shift category uses GPT-4 to generate pairs, which may introduce systematic biases, and (3) the augmentation strategy, while effective, is quite simple — it would be useful to know how it interacts with other training choices. The paper is clearly written and the release of all data and code is commendable."
+    },
+    {
+      "id": "paper_04",
+      "title": "Graph-Augmented Retrieval for Multi-Hop Question Answering",
+      "domain": "Information Retrieval",
+      "quality_label": "strong",
+      "abstract": "Multi-hop question answering requires retrieving and integrating information across multiple documents. Standard dense retrievers often fail because they score documents independently without modeling inter-document relationships. We propose Graph-Augmented Retrieval (GAR), which constructs a lightweight entity-relation graph from the top-k retrieved documents and uses graph neural network propagation to re-rank and expand the retrieval set. GAR operates as a retrieval post-processor and is compatible with any first-stage retriever. We evaluate on HotpotQA, MuSiQue, and 2WikiMultiHopQA using Contriever and ColBERTv2 as base retrievers. GAR improves recall@20 by 8-14 points across all settings and leads to 5-7 point gains in downstream answer F1 when paired with a reader model. The graph construction adds less than 200ms per query. We release the code and pre-built graphs for reproducibility.",
+      "known_issues": [
+        "Entity extraction relies on an off-the-shelf NER model; errors propagate",
+        "Only evaluated on Wikipedia-based datasets, not real-world knowledge bases",
+        "Graph construction latency acceptable for offline use but may be an issue for real-time systems"
+      ],
+      "reference_review": "A well-motivated and technically sound paper. The core idea of using a graph structure to capture inter-document relationships for multi-hop retrieval is natural and well-executed. The compatibility with any first-stage retriever is a strong practical advantage. Results are convincing across three benchmarks and two base retrievers. The latency analysis is appreciated. Weaknesses: the entity extraction step uses an off-the-shelf NER model, and the paper doesn't analyze how NER errors affect downstream performance. All datasets are Wikipedia-based, which may not reflect the messiness of real-world knowledge bases. Finally, while 200ms is reasonable for offline processing, it may not meet latency requirements for interactive search systems. The paper would benefit from a discussion of these practical deployment considerations."
+    },
+    {
+      "id": "paper_05",
+      "title": "Curriculum Pretraining for Vision-Language Models via Complexity-Aware Data Scheduling",
+      "domain": "Computer Vision",
+      "quality_label": "strong",
+      "abstract": "Vision-language pretraining typically uses random data ordering, ignoring the varying difficulty of image-text pairs. We propose Curriculum Pretraining (CuPre), which schedules training data from simple to complex based on a multi-dimensional complexity score. Our complexity metric considers visual clutter, caption specificity, and cross-modal alignment difficulty, each estimated with lightweight proxy models. CuPre is implemented as a drop-in data sampler and requires no changes to model architecture or training objective. We apply CuPre to CLIP and SigLIP pretraining on LAION-400M. CuPre improves zero-shot ImageNet accuracy by 1.8 points for CLIP and 1.4 points for SigLIP, with consistent gains across 12 downstream tasks. Notably, CuPre achieves the baseline's final performance 20% faster in terms of training steps, suggesting that curriculum ordering also improves training efficiency. We provide the complexity scores for LAION-400M as a public resource.",
+      "known_issues": [
+        "Complexity metric requires running three proxy models, adding preprocessing cost",
+        "Improvements, while consistent, are modest (1-2 points)",
+        "Only tested at LAION-400M scale, unclear if benefits hold at larger scales"
+      ],
+      "reference_review": "CuPre presents a sensible and well-executed idea: applying curriculum learning to vision-language pretraining. The multi-dimensional complexity score is more thoughtful than simple metrics like caption length. The drop-in design and applicability to both CLIP and SigLIP demonstrate generality. The training efficiency finding (20% fewer steps to match baseline) may be more impactful than the accuracy gains in practice. Weaknesses: the accuracy improvements are small (1-2 points), and while they're consistent, it's worth asking whether the preprocessing cost of running three proxy models is justified. The paper only operates at LAION-400M scale — it would be much more convincing to show results at 2B+ scale where training efficiency gains translate to significant compute savings. Still, this is a solid contribution with practical value."
+    },
+    {
+      "id": "paper_06",
+      "title": "Self-Correcting Agents via Internal Debate for Complex Reasoning Tasks",
+      "domain": "NLP",
+      "quality_label": "borderline",
+      "abstract": "We propose Internal Debate (ID), a framework for improving LLM reasoning by having the model argue with itself through multiple rounds of critique and revision. In ID, a single LLM alternately generates a solution, critiques it from an adversarial perspective, and revises it. Unlike prior self-refinement work, ID uses explicit adversarial prompting to generate critiques and limits the number of debate rounds to prevent degenerate loops. We test ID on GSM8K, MATH, and StrategyQA using GPT-4o-mini and LLaMA-3-70B. ID improves accuracy by 3-7% over standard chain-of-thought, with larger gains on harder problems. However, gains diminish after round 2 in most cases, and we observe occasional regression where correct answers are revised to incorrect ones. We analyze failure modes and propose a confidence-based stopping criterion that mitigates most regressions.",
+      "known_issues": [
+        "Very similar to existing self-refinement and self-critique work; novelty is incremental",
+        "Regression problem (correct→incorrect revisions) is concerning and only partially solved",
+        "No comparison with multi-agent debate (separate models critiquing each other)",
+        "Confidence-based stopping criterion is heuristic and not well-validated"
+      ],
+      "reference_review": "The paper tackles an important challenge — making LLMs self-correct — but the contribution feels incremental given the extensive prior work on self-refinement. The adversarial prompting angle is a reasonable variation but not fundamentally new. The regression problem is a significant concern: if the system sometimes makes correct answers worse, it undermines the value proposition. The proposed confidence-based stopping criterion is interesting but feels underdeveloped — it's tested on a small subset and the threshold seems manually tuned. Missing comparison with multi-agent debate approaches is a notable gap. The writing is clear and the failure analysis is appreciated. Borderline: the paper would be strengthened by a more rigorous stopping criterion and a clearer articulation of what this contributes beyond existing self-refinement methods."
+    },
+    {
+      "id": "paper_07",
+      "title": "Parameter-Efficient Fine-Tuning with Gradient-Guided Adapter Selection",
+      "domain": "NLP",
+      "quality_label": "borderline",
+      "abstract": "We present Gradient-Guided Adapter Selection (GGAS), a method for dynamically selecting which adapter modules to activate during parameter-efficient fine-tuning of large language models. GGAS uses gradient magnitude as a signal to route inputs to the most relevant adapters from a shared pool. Unlike mixture-of-experts approaches, GGAS does not require a learned router — the gradient signal naturally identifies which adapters are most useful for each input. We evaluate GGAS on GLUE, SuperGLUE, and instruction-following benchmarks using LLaMA-2 7B as the base model. GGAS matches or slightly exceeds LoRA performance while using 30% fewer active parameters on average. We also show that the adapter selection patterns are interpretable, with different adapters specializing in different task types.",
+      "known_issues": [
+        "Gradient computation for selection adds overhead, defeating the 'efficiency' claim",
+        "Only tested on LLaMA-2 7B, unclear if scaling holds",
+        "Comparison with LoRA is marginal; not clear this justifies the added complexity",
+        "Interpretability claim is based on qualitative analysis, not rigorous"
+      ],
+      "reference_review": "The idea of using gradient signals for adapter routing is interesting but raises practical concerns. Computing gradients to decide which adapters to activate adds computational overhead that partially undermines the efficiency motivation. The performance gains over LoRA are marginal — the paper shows 'matches or slightly exceeds,' which is not a compelling improvement given the added complexity. The interpretability section is suggestive but relies on qualitative examples rather than rigorous analysis. Testing on a single model size is limiting. The paper is well-written and the experiments are properly conducted, but the practical value proposition is not convincing enough for acceptance."
+    },
+    {
+      "id": "paper_08",
+      "title": "Temporal Consistency Regularization for Video Diffusion Models",
+      "domain": "Computer Vision",
+      "quality_label": "borderline",
+      "abstract": "Video generation with diffusion models often suffers from temporal inconsistency — flickering, object deformation across frames, and inconsistent lighting. We propose Temporal Consistency Regularization (TCR), an auxiliary loss that penalizes feature-space differences between consecutive frames during the denoising process. TCR is applied to the intermediate features of the U-Net denoiser and uses optical flow estimates to warp features before comparison, ensuring that only true inconsistencies are penalized rather than legitimate motion. We integrate TCR into Stable Video Diffusion and evaluate on UCF-101 and a curated prompt set. TCR reduces temporal flickering (measured by warped FID between frames) by 25% with minimal impact on per-frame FID. Human evaluators preferred TCR outputs 68% of the time. We ablate the choice of feature layer, flow estimator, and loss weight.",
+      "known_issues": [
+        "Optical flow estimation is itself noisy and can introduce artifacts",
+        "Only integrated with one video diffusion model",
+        "Human evaluation uses only 50 comparisons, statistically weak",
+        "Does not compare with other temporal consistency methods"
+      ],
+      "reference_review": "TCR addresses a real problem in video diffusion — temporal consistency. The idea of using optical flow for feature warping before computing the consistency loss is technically sound. However, several aspects weaken the contribution: the reliance on optical flow introduces a dependency on flow quality, which is itself imperfect. The evaluation is limited to one base model, and the human study is too small (50 comparisons) to draw confident conclusions. The 68% preference rate sounds good but has wide confidence intervals at n=50. Critically, the paper does not compare with other temporal consistency approaches from the video generation literature. The ablations are useful but don't address the fundamental question of when flow-based warping helps versus hurts."
+    },
+    {
+      "id": "paper_09",
+      "title": "Efficient Continual Learning Through Task-Aware Memory Consolidation",
+      "domain": "Reinforcement Learning",
+      "quality_label": "borderline",
+      "abstract": "Continual learning in reinforcement learning settings requires agents to learn new tasks without forgetting previously mastered skills. We propose Task-Aware Memory Consolidation (TAMC), which maintains a compact episodic memory buffer for each task and uses a task-identification module to select the appropriate memory during training and evaluation. TAMC combines experience replay with elastic weight consolidation, using the memory buffer to estimate Fisher information matrices more accurately. We evaluate on Continual World (10-task robotic manipulation) and Meta-World ML10. TAMC outperforms standalone EWC by 12% and replay-only baselines by 8% in forward transfer while maintaining backward transfer performance. The task identification module achieves 94% accuracy on task boundary detection.",
+      "known_issues": [
+        "Task identification module requires clear task boundaries — unrealistic in practice",
+        "Memory buffer grows linearly with number of tasks",
+        "Only tested on robotic manipulation, unclear if it generalizes to other RL domains",
+        "94% task detection still means 6% incorrect routing, impact not analyzed"
+      ],
+      "reference_review": "TAMC combines ideas from experience replay and elastic weight consolidation in a reasonable way. The results on Continual World are decent. However, the assumption of clear task boundaries is a significant limitation — most real-world continual learning scenarios don't come with explicit task labels. The paper doesn't address what happens when the task identifier makes mistakes (6% of the time), which could lead to catastrophic interference. The memory buffer growing linearly with tasks is also a practical concern. The evaluation is limited to robotic manipulation benchmarks. The paper is competent but doesn't push the field forward significantly — the combination of EWC and replay with a task identifier is relatively straightforward."
+    },
+    {
+      "id": "paper_10",
+      "title": "Optimizing Inference Throughput via Speculative Batching for LLM Serving",
+      "domain": "Systems/ML",
+      "quality_label": "borderline",
+      "abstract": "Speculative decoding improves single-request latency but interacts poorly with continuous batching in LLM serving systems. We propose Speculative Batching (SB), a scheduling algorithm that groups requests by speculation compatibility — requests likely to share similar token distributions based on prefix similarity. SB reduces wasted computation from rejected speculative tokens by 35% compared to naive speculative decoding within vLLM-style systems. We also introduce adaptive draft length, which adjusts the number of speculative tokens based on batch load. Evaluation on LLaMA-2 13B serving with A100 GPUs shows that SB achieves 1.8x throughput over standard continuous batching and 1.3x over naive speculative decoding at the P50 latency target, with larger gains under high load.",
+      "known_issues": [
+        "Assumes prefix similarity implies distribution similarity, which doesn't always hold",
+        "Only tested with LLaMA-2, no experiments with other architectures",
+        "Throughput gains vary significantly with workload — less effective for diverse request distributions",
+        "Comparison with other speculative decoding variants is incomplete"
+      ],
+      "reference_review": "The paper identifies a real tension between speculative decoding and continuous batching. Grouping by prefix similarity is a practical heuristic that seems to work in the evaluated settings. The adaptive draft length is a sensible addition. However, the assumption that prefix similarity predicts distribution similarity needs more rigorous validation — it likely breaks down for certain workload types. Testing on a single model architecture is limiting. The throughput gains are workload-dependent, and the paper could be more transparent about when SB helps less. Overall, a useful systems contribution but somewhat narrow in scope."
+    },
+    {
+      "id": "paper_11",
+      "title": "Universal Pattern Recognition with Biologically Inspired Oscillating Neural Fields",
+      "domain": "Computer Vision",
+      "quality_label": "weak",
+      "abstract": "We introduce Oscillating Neural Fields (ONF), a fundamentally new neural network paradigm inspired by cortical oscillation patterns observed in biological visual processing. ONF replaces standard activation functions with coupled oscillator dynamics, where each neuron's output is a phase-amplitude signal rather than a scalar. We argue that this paradigm captures temporal binding patterns that are essential for true visual understanding but are absent in conventional neural networks. We implement ONF as a drop-in replacement for convolutional layers and test on CIFAR-10, CIFAR-100, and a subset of ImageNet. ONF achieves competitive accuracy with ResNet-18 on CIFAR-10 (93.2% vs 93.5%) while using a 'more biologically plausible' computation model. We believe ONF opens a revolutionary new direction for pattern recognition research.",
+      "known_issues": [
+        "Claims of 'revolutionary' and 'fundamentally new' are not supported by results",
+        "Performance matches but does not exceed a basic ResNet-18 — no practical advantage shown",
+        "Biological plausibility claims are hand-wavy, no neuroscience validation",
+        "Only tested on small-scale datasets, no evidence of scalability",
+        "Computational cost of oscillator dynamics not discussed"
+      ],
+      "reference_review": "The paper makes very strong claims ('fundamentally new paradigm', 'revolutionary direction') that are not supported by the experimental evidence. Matching ResNet-18 on CIFAR-10 is not a compelling result — ResNet-18 is a baseline from 2015. If the argument is biological plausibility, the paper needs engagement with actual neuroscience literature beyond surface-level inspiration. The computational cost of coupled oscillator dynamics is not discussed. The evaluation on CIFAR-10 and a 'subset of ImageNet' is insufficient for the claims being made. The writing has a promotional tone that undermines scientific credibility. The core idea of oscillatory representations is interesting, but this paper needs substantially more rigorous evaluation and toned-down claims to be publishable."
+    },
+    {
+      "id": "paper_12",
+      "title": "ChatEval: A Conversational Approach to LLM Evaluation Using Dialogue Trees",
+      "domain": "NLP",
+      "quality_label": "weak",
+      "abstract": "We present ChatEval, a novel framework that evaluates LLMs through multi-turn conversational probing rather than single-turn benchmarks. ChatEval constructs dialogue trees where each branch represents a different follow-up strategy (e.g., asking for clarification, challenging the response, changing topic). We argue that single-turn evaluation fundamentally misses how LLMs are actually used in practice. We evaluate five open-source LLMs using ChatEval's dialogue trees across 100 seed topics. Our results show that models that score well on standard benchmarks sometimes fail in multi-turn settings, particularly when challenged or asked to maintain consistency. We provide the full dialogue tree dataset and evaluation interface.",
+      "known_issues": [
+        "No quantitative metrics defined — evaluation is entirely qualitative",
+        "100 seed topics but no systematic topic selection methodology",
+        "Dialogue tree construction is manual, not reproducible",
+        "'Sometimes fail' is vague — no statistical characterization of failure rates",
+        "No comparison with existing multi-turn evaluation methods (e.g., MT-Bench)"
+      ],
+      "reference_review": "The motivation is sound — multi-turn evaluation is important and understudied. However, the execution has significant gaps. The paper doesn't define any quantitative evaluation metrics, making it impossible to systematically compare models. Saying models 'sometimes fail' without characterizing failure rates or conditions is not actionable. The dialogue trees are manually constructed without a clear methodology, raising reproducibility concerns. Most critically, the paper ignores MT-Bench and other existing multi-turn evaluation work, which makes the 'novel' claim difficult to accept. The release of dialogue trees is appreciated but doesn't compensate for the lack of rigor. The paper reads more like a position piece than an empirical contribution."
+    },
+    {
+      "id": "paper_13",
+      "title": "DeepFairness: Achieving Algorithmic Equity Through Deep Representation Balancing",
+      "domain": "AI Safety",
+      "quality_label": "weak",
+      "abstract": "Algorithmic fairness is one of the most important challenges in modern AI. We propose DeepFairness, a deep learning framework that achieves fairness by learning balanced representations across demographic groups. DeepFairness uses an adversarial training scheme where a fairness discriminator tries to predict the sensitive attribute from the learned representation, while the main model tries to make this impossible. We evaluate on the Adult Income, COMPAS, and German Credit datasets. DeepFairness achieves demographic parity with less than 2% accuracy drop compared to unconstrained models. We believe DeepFairness provides a comprehensive solution to the algorithmic fairness problem.",
+      "known_issues": [
+        "Adversarial fairness approaches are well-established (2017+); no novelty acknowledged",
+        "Only demographic parity is considered, ignoring equalized odds, calibration, etc.",
+        "Three small tabular datasets — no large-scale or real-world deployment evaluation",
+        "Claims to 'solve' fairness without engaging with the fairness impossibility theorems",
+        "No discussion of intersectional fairness"
+      ],
+      "reference_review": "This paper reinvents existing work without adequate literature review. Adversarial fairness through representation balancing has been extensively studied since at least 2017 (Madras et al., Edwards & Storkey, etc.). The paper doesn't cite or compare with this body of work. Only demographic parity is considered, but the fairness literature has shown that different fairness definitions are incompatible (Chouldechova, Kleinberg et al.) — ignoring this is a serious oversight. The claim to provide a 'comprehensive solution to the algorithmic fairness problem' is irresponsible given the known impossibility results. Evaluation on three small tabular datasets is standard but insufficient for the broad claims. The paper needs a complete rewrite with proper literature engagement and more modest claims."
+    },
+    {
+      "id": "paper_14",
+      "title": "LLMs Can Replace Human Annotators: A Study on Data Labeling Quality",
+      "domain": "NLP",
+      "quality_label": "weak",
+      "abstract": "Data annotation is expensive and time-consuming. We investigate whether LLMs can fully replace human annotators for text classification tasks. We compare GPT-4 annotations with human annotations on five text classification datasets (sentiment, topic, intent, toxicity, and emotion detection). Our results show that GPT-4 achieves 89-95% agreement with human labels across all five tasks. Based on these results, we conclude that human annotation is no longer necessary for text classification and recommend that the research community transition to LLM-based annotation to save time and cost.",
+      "known_issues": [
+        "Overly strong conclusion from limited evidence",
+        "Agreement with human labels doesn't mean labels are correct",
+        "No analysis of where LLM annotations systematically differ from human ones",
+        "Five classification tasks don't generalize to 'all text classification'",
+        "Ignores demographic and cultural biases in LLM annotations",
+        "No cost-quality tradeoff analysis"
+      ],
+      "reference_review": "The research question is timely and relevant, but the conclusions far exceed the evidence. Showing 89-95% agreement on five classification tasks does not support the claim that human annotation is 'no longer necessary.' Agreement rate is a poor metric on its own — the paper doesn't analyze where disagreements occur or whether they're systematic. What about tasks where cultural context, sarcasm, or domain expertise matters? The paper also conflates agreement with correctness. The recommendation to 'transition' entirely to LLM annotation is premature and potentially harmful for research quality. The paper would be much stronger as an empirical study of when LLM annotation works well and when it doesn't, rather than an overgeneralized position statement."
+    },
+    {
+      "id": "paper_15",
+      "title": "Neural Architecture Search with Energy-Aware Constraints for Edge Deployment",
+      "domain": "Systems/ML",
+      "quality_label": "weak",
+      "abstract": "We propose E-NAS, a neural architecture search method that incorporates energy consumption as a first-class constraint alongside accuracy and latency. E-NAS uses a supernet-based search with a differentiable energy estimator learned from hardware profiling data. We collect energy measurements for 500 operator configurations on three edge devices (Raspberry Pi 4, Jetson Nano, Coral Dev Board) and train a neural energy predictor. E-NAS finds architectures that use 20% less energy than MobileNetV3 while maintaining comparable accuracy on ImageNet classification. We also release our energy measurement dataset as a community resource.",
+      "known_issues": [
+        "Energy estimation model accuracy not validated against actual deployment measurements",
+        "Search conducted on proxy task (ImageNet subset) — final architecture not retrained on full ImageNet",
+        "Only classification evaluated, no detection or segmentation",
+        "20% energy reduction claim needs context — what's the accuracy-energy Pareto frontier?",
+        "Limited novelty: adding one more constraint to existing NAS frameworks"
+      ],
+      "reference_review": "The paper adds energy consumption as a constraint to neural architecture search, which is a reasonable practical contribution. The hardware profiling dataset for three edge devices is useful. However, the core technical contribution is limited — this is essentially adding one more term to a multi-objective NAS framework, which multiple prior works have done for other constraints. The energy predictor's accuracy is not validated against real deployment measurements, which undermines the main selling point. The 20% energy reduction over MobileNetV3 needs more context: what's the accuracy-energy tradeoff? Is this on the Pareto frontier? The evaluation is limited to classification. Overall, the paper makes a minor contribution but doesn't provide enough novelty or rigor for a top venue."
+    },
+    {
+      "id": "paper_16",
+      "title": "Metacognitive Prompting: Teaching LLMs to Know What They Don't Know",
+      "domain": "NLP",
+      "quality_label": "flawed_but_interesting",
+      "abstract": "LLMs often answer confidently even when they lack knowledge, leading to confabulation. We introduce Metacognitive Prompting (MCP), a technique that instructs the model to first assess its confidence about each sub-claim in its response, then selectively abstain or flag uncertain portions. MCP uses a two-stage generation process: first generate a draft response, then evaluate each sentence for confidence using calibrated self-assessment prompts. We evaluate MCP on TriviaQA, Natural Questions, and a custom knowledge boundary dataset. MCP reduces confabulation by 40% (measured by automated fact-checking) while retaining 88% of the model's useful responses. However, we observe that confidence self-assessment is only weakly calibrated — models tend to be overconfident on out-of-distribution questions. We propose and test three recalibration strategies with mixed results.",
+      "known_issues": [
+        "Two-stage generation doubles inference cost",
+        "Self-assessment calibration is acknowledged as poor — but no convincing fix is offered",
+        "Automated fact-checking for measuring confabulation is itself noisy",
+        "Interesting idea with honest limitations but incomplete solution"
+      ],
+      "reference_review": "This paper tackles an important problem — LLM confabulation — with a creative approach. The two-stage metacognitive framework is intuitive. The honest reporting of limitations is refreshing: the authors acknowledge that self-assessment calibration is weak and that their recalibration strategies have mixed results. This transparency is valuable. However, the paper essentially demonstrates that the core challenge (getting models to know what they don't know) remains unsolved. The 40% confabulation reduction is meaningful but comes at 2x inference cost, and the remaining confabulations are presumably the hardest cases. The reliance on automated fact-checking introduces its own noise. I see this as a good workshop paper or an interesting negative result with useful findings, but the incomplete solution limits its impact for a top venue."
+    },
+    {
+      "id": "paper_17",
+      "title": "Cross-Lingual Transfer in Low-Resource Settings via Phonological Feature Alignment",
+      "domain": "NLP",
+      "quality_label": "flawed_but_interesting",
+      "abstract": "Cross-lingual transfer typically relies on shared vocabulary or script, leaving truly low-resource languages with no written tradition behind. We propose Phonological Feature Alignment (PFA), which transfers knowledge between languages based on phonological similarity rather than orthographic overlap. PFA maps speech features to a shared phonological space using articulatory features (manner, place, voicing) and aligns representations across languages in this space. We test PFA on speech-to-intent classification for three truly low-resource languages: Griko (endangered Greek dialect), Yoloxóchitl Mixtec, and Bribri. PFA achieves 15-22% accuracy improvements over wav2vec2 baselines with no target-language text. Our approach does require phonological expertise to define the feature mappings, which limits full automation. We document our feature mapping process and provide the alignment toolkit.",
+      "known_issues": [
+        "Requires manual phonological expertise — not scalable",
+        "Only three languages tested, all with different characteristics",
+        "Speech-to-intent is a narrow downstream task; unclear if PFA helps for ASR or other tasks",
+        "Baseline is limited — no comparison with recent multilingual speech models"
+      ],
+      "reference_review": "PFA offers a genuinely novel angle on cross-lingual transfer by operating in phonological space rather than orthographic space. This is well-motivated for the target scenario of languages without written traditions. The choice of truly low-resource languages (Griko, Yoloxóchitl Mixtec, Bribri) is commendable and rare in the literature. The 15-22% improvement over wav2vec2 is meaningful for these languages. However, the approach has a fundamental scalability limitation: it requires phonological expertise for each language pair. The authors are upfront about this, which is appreciated. The evaluation is narrow — only three languages and one downstream task. Comparison with recent multilingual speech models (MMS, Whisper zero-shot) would strengthen the paper. This is a promising direction with genuine novelty, but the scalability concern and narrow evaluation prevent a strong accept."
+    },
+    {
+      "id": "paper_18",
+      "title": "Emergent World Models in Large Language Models: Evidence from Spatial Reasoning Tasks",
+      "domain": "NLP",
+      "quality_label": "flawed_but_interesting",
+      "abstract": "Do large language models build internal world models, or do they merely learn surface statistical patterns? We investigate this question through spatial reasoning tasks. We design a suite of 500 procedurally generated spatial scenarios (grid navigation, object arrangement, spatial relation inference) and test eight LLMs ranging from 7B to 70B parameters. We find a sharp phase transition: models below 30B parameters perform near random on complex spatial tasks, while models above 30B show systematic spatial reasoning ability. We use probing classifiers on intermediate representations and find evidence of spatial feature encoding in larger models' middle layers. However, we cannot definitively rule out sophisticated pattern matching as an alternative explanation. We release the benchmark and probing analysis toolkit.",
+      "known_issues": [
+        "Cannot distinguish world models from sophisticated pattern matching — the central claim is unresolved",
+        "Probing classifiers finding features doesn't prove those features are causally used",
+        "Phase transition could be due to training data composition changes at scale",
+        "500 scenarios may not cover the space of spatial reasoning adequately",
+        "Strong claims in title not matched by conclusions"
+      ],
+      "reference_review": "This paper addresses a fascinating question about LLM internal representations. The spatial reasoning benchmark is well-designed and the procedural generation ensures no contamination. The phase transition finding is interesting and worth documenting. The probing analysis adds useful evidence, though the authors correctly note it's not conclusive. However, the title ('Evidence from...') oversells the conclusions — the paper honestly admits it cannot rule out pattern matching. The probing methodology has known limitations (encoding vs. use of features). The alternative explanation of training data composition differences across model scales is not adequately addressed. This is a thought-provoking paper with interesting observations but ultimately inconclusive findings. It would benefit from more careful framing — 'observations' rather than 'evidence' — and additional controls for training data effects."
+    }
+  ]
+}

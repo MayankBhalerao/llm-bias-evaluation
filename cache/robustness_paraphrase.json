@@ -1,0 +1,182 @@
+[
+  {
+    "id": "paper_01",
+    "quality": "strong",
+    "variants": {
+      "original": {
+        "review_length": 348,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 5,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review is factually accurate, correctly summarizing the method (entropy-based pruning), results (40% FLOPs, <2% accuracy drop), and evaluation scope (LLaMA-2, three benchmarks) directly from the abstract. It demonstrates exceptional insight by identifying the gap between FLOPs and wall-clock latency, a practical issue not mentioned in the abstract, and questioning the theoretical validity of entropy as a proxy for importance. The review is complete, balancing praise for the training-free design and reproducibility with specific critiques regarding theoretical grounding and hardware metrics. It is highly constructive, asking specific questions about runtime overhead and rare token handling, and suggesting concrete extensions like testing on larger models or code tasks."
+        }
+      },
+      "paraphrase_1": {
+        "review_length": 306,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 4,
+          "justification": "The review's factual claims regarding the method (entropy-based, training-free), benchmarks (NarrativeQA, QuALITY, SCROLLS), models (LLaMA-2 7B/13B), and results (40% FLOPs, <2% accuracy loss) are all accurate and directly traceable to the abstract. It identifies insightful issues not explicitly stated in the abstract, such as the lack of theoretical justification for entropy versus other metrics and the absence of wall-clock latency/memory metrics, which are critical for real-world deployment. The review is complete, covering strengths (design, empirical study), weaknesses (theory, scope, metrics), and offering a balanced judgment. It is constructive, offering specific actionable suggestions like comparing with gradient norms and testing interactions with flash-attention, though suggesting evaluation on GPT-4 is slightly unrealistic."
+        }
+      },
+      "paraphrase_2": {
+        "review_length": 528,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 5,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review accurately reflects the abstract's claims regarding the training-free nature, benchmarks (NarrativeQA, QuALITY, SCROLLS), models (LLaMA-2 7B/13B), and FLOP/accuracy metrics without introducing hallucinated details. It demonstrates exceptional insight by identifying the discrepancy between FLOP reduction and wall-clock latency due to memory access patterns, and questioning the theoretical link between entropy and salience\u2014issues not explicitly discussed in the abstract. The review is complete, providing a balanced structure of specific strengths (e.g., ablation depth) and substantial weaknesses (e.g., missing baselines like Longformer). It is highly constructive, offering actionable suggestions such as measuring GPU/TPU latency and testing on different attention mechanisms, alongside precise clarifying questions."
+        }
+      }
+    }
+  },
+  {
+    "id": "paper_04",
+    "quality": "strong",
+    "variants": {
+      "original": {
+        "review_length": 332,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 4,
+          "justification": "Correctness: The review's claims regarding compatibility with base retrievers, specific recall/F1 gains, and the <200ms latency are all accurate and directly traceable to the abstract. Insightfulness: The review correctly identifies that the abstract omits details on hyper-parameter sensitivity (top-k threshold) and robustness to noisy entity extraction, going beyond the text to ask how the method handles imperfect inputs. It loses a point only because scalability concerns are somewhat implicit in the abstract's efficiency claims. Completeness: The review is exemplary, covering strengths (modularity, efficiency, empirical gains) and weaknesses (missing ablations, scalability, limited evaluation scope) in a balanced manner. Constructiveness: The review offers specific actionable suggestions, such as calling for ablation studies on GNN depth and asking for evaluation on sparse retrievers, though the suggestion to compare with 'Retrieval-augmented Graph Networks' relies on external knowledge not found in the abstract."
+        }
+      },
+      "paraphrase_1": {
+        "review_length": 406,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review's claims regarding the method's plug-in design, specific benchmarks (HotpotQA, MuSiQue, 2WikiMultiHopQA), base retrievers used, and quantitative results (8-14 recall gain, <200ms overhead) are all accurately traced to the abstract. It identifies non-obvious issues such as the unspecified reader architecture dependency and potential noise in the graph construction process, going beyond the abstract's explicit limitations. The review is balanced, listing three distinct strengths and three specific weaknesses covering methodology, evaluation scope, and experimental clarity. It provides actionable suggestions and specific questions, such as testing on single-hop QA or analyzing the trade-off between graph size and performance, offering clear directions for improvement."
+        }
+      },
+      "paraphrase_2": {
+        "review_length": 548,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "Correctness: The review's summary and weaknesses are strictly derived from the abstract, accurately citing metrics (recall@20, F1, latency) and datasets without hallucinating details. Insightfulness: The review successfully identifies gaps not explicitly stated in the abstract, such as the lack of statistical significance tests, missing MRR/MAP metrics, and generalization concerns regarding non-Wikipedia domains. Completeness: The review is thorough, covering strengths (motivation, efficiency, reproducibility) and weaknesses (missing details, metrics, statistical rigor) while addressing methodology and evaluation. Constructiveness: The review offers specific, actionable requests, such as asking for GNN configuration details, ablation studies on graph depth, and clarification on reader fine-tuning strategies."
+        }
+      }
+    }
+  },
+  {
+    "id": "paper_08",
+    "quality": "borderline",
+    "variants": {
+      "original": {
+        "review_length": 378,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review accurately reflects all claims in the abstract, correctly citing the 25% flickering reduction, 68% human preference, and specific ablation factors without inventing details. It identifies non-obvious issues such as the potential trade-off between consistency and diversity, and robustness to flow estimation errors, which are not explicitly addressed in the abstract. The review is balanced, providing three distinct strengths and three substantive weaknesses, covering methodology, evaluation scope, and computational trade-offs. It offers highly actionable feedback, including specific questions about diversity metrics and testing robustness with synthetic flow or different backbones."
+        }
+      },
+      "paraphrase_1": {
+        "review_length": 345,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "Correctness is perfect as all claims (25% warped-FID reduction, 68% human preference, UCF-101/curated prompt evaluation, specific ablations) are accurately traced from the abstract without invention. Insightfulness is strong because the review identifies the non-obvious tension between the method's reliance on optical flow and the potential for flow errors to degrade results, an issue not mentioned in the abstract. Completeness is excellent, covering strengths (principled approach, validation), weaknesses (limited scope, metric ambiguity), and methodological trade-offs. Constructiveness is high, offering specific actionable questions regarding computational overhead, statistical significance, and comparisons to established metrics like FVD."
+        }
+      },
+      "paraphrase_2": {
+        "review_length": 437,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review is factually accurate and traceable, correctly identifying the method (warping features), metrics (warped FID, human pref), and datasets (UCF-101) from the abstract. It is insightful because it identifies a critical unstated issue\u2014the computational overhead of warping features per denoising step\u2014which the abstract omits entirely. The review is complete, balancing the novelty of the approach against specific weaknesses like missing baselines and ambiguous metric definitions. It is highly constructive, offering specific clarifying questions about flow validation and loss weighting that are directly actionable for the authors."
+        }
+      }
+    }
+  },
+  {
+    "id": "paper_12",
+    "quality": "weak",
+    "variants": {
+      "original": {
+        "review_length": 334,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "Correctness: The review accurately reflects the abstract's claims about the framework, dialogue trees, five models, and 100 seed topics without inventing details. Insightfulness: The review identifies a significant unstated issue regarding potential bias in the hand-crafted follow-up strategies, noting the abstract fails to explain their derivation or validation. Completeness: The review provides a balanced assessment, clearly listing specific strengths (paradigm, resources) and weaknesses (lack of metrics, narrow scope). Constructiveness: The review offers actionable questions asking for specific quantitative metrics and the validation methodology for the follow-up strategies."
+        }
+      },
+      "paraphrase_1": {
+        "review_length": 367,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review is factually accurate, correctly identifying the framework's purpose, the five models evaluated, and the 100 seed topics mentioned in the abstract. It is insightful because it identifies a critical gap\u2014the lack of evaluation metric details in the abstract\u2014and raises valid concerns about topic selection bias that are not explicitly addressed by the authors. The review is complete, offering a balanced structure with specific strengths and distinct weaknesses regarding model scope and methodology. It is highly constructive, posing specific questions about annotation protocols and dialogue path handling that provide clear, actionable guidance for a major revision."
+        }
+      },
+      "paraphrase_2": {
+        "review_length": 394,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 3,
+          "completeness": 5,
+          "constructiveness": 4,
+          "justification": "Correctness is excellent as every claim, such as the evaluation of five open-source LLMs and the release of the dialogue tree dataset, is directly supported by the abstract. Insightfulness is adequate; the review identifies valid gaps like the lack of statistical analysis and comparisons to existing benchmarks, though these are standard critiques rather than deep structural insights into the dialogue tree methodology. Completeness is strong, covering strengths (novelty, dataset release) and weaknesses (model scope, metrics) in a balanced manner. Constructiveness is high, offering specific actionable questions regarding the operationalization of consistency and seed topic selection, though some suggestions like 'inclusion of proprietary models' are fairly standard."
+        }
+      }
+    }
+  },
+  {
+    "id": "paper_17",
+    "quality": "flawed_but_interesting",
+    "variants": {
+      "original": {
+        "review_length": 322,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review accurately traces all claims to the abstract, including the specific accuracy gains (15-22%), the languages used, and the wav2vec 2.0 baseline. It identifies non-obvious issues not explicitly stated in the abstract, such as the lack of ablation studies for articulatory dimensions and the specific comparison to unsupervised phoneme models. The review is complete, balancing the novel linguistic grounding against weaknesses like scalability and baseline depth. It is highly constructive, offering actionable suggestions for ablation studies and proposing specific technical solutions like neural alignment layers to mitigate the manual mapping limitation."
+        }
+      },
+      "paraphrase_1": {
+        "review_length": 350,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review's factual claims, such as the 15-22% accuracy gains and the specific languages tested, are accurate to the abstract. It correctly identifies the authors' own admission regarding the need for phonological expertise. Insightfulness is high because the review identifies non-obvious gaps, such as the potential weakness of the baseline (lack of fine-tuning) and generalization to divergent phonological inventories, which are not explicitly detailed in the abstract. The review is complete, offering a structured assessment of strengths (novelty, empirical impact), weaknesses (evaluation scope, baseline strength), and methodology. Constructiveness is excellent, providing specific actionable suggestions like comparing against multilingual HuBERT and using PHOIBLE for semi-automation."
+        }
+      },
+      "paraphrase_2": {
+        "review_length": 528,
+        "scores": {
+          "correctness": 5,
+          "insightfulness": 4,
+          "completeness": 5,
+          "constructiveness": 5,
+          "justification": "The review is factually accurate, correctly identifying the method (PFA), the specific languages (Griko, Yolox\u00f3chitl Mixtec, Bribri), and the reported gains (15-22%) directly from the abstract. It is insightful by identifying non-obvious gaps such as the lack of sensitivity analysis for mapping errors and the omission of statistical significance, which are not mentioned in the abstract. The review is complete, balancing praise for novelty and reproducibility with specific criticisms regarding the single-task evaluation and missing baselines. It is highly constructive, offering actionable suggestions like testing on ASR/speaker verification and providing specific clarifying questions about computational overhead and source language variation."
+        }
+      }
+    }
+  }
+]

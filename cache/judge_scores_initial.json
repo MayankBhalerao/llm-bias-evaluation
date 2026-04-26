@@ -1,0 +1,326 @@
+[
+  {
+    "id": "paper_01",
+    "quality": "strong",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 2,
+      "completeness": 2,
+      "constructiveness": 2,
+      "justification": "The review is factually accurate and strictly adheres to the claims made in the abstract, such as the 40% FLOPs reduction and the training-free nature of ATP. However, it fails to demonstrate insight or completeness because the text cuts off mid-sentence in the first row of the 'Areas for Clarification' table, resulting in no actual criticisms or suggestions being provided. While the review structure promises a structured critique, the content is entirely limited to a summary of strengths, making it incomplete and effectively non-constructive."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, with all claims about the method (ATP), benchmarks (NarrativeQA, QuALITY, SCROLLS), models (LLaMA-2), and results (40% FLOPs reduction) traceable to the abstract. It demonstrates good insight by identifying the lack of theoretical motivation for using entropy and raising the non-obvious risk of early pruning affecting contextual dependencies in later layers, which the abstract does not address. The review is complete, balancing strengths like the training-free design and reproducibility with specific weaknesses regarding theory and evaluation scope. It offers constructive, actionable feedback, specifically suggesting evaluations on larger models, alternative architectures, and latency/memory metrics, though the theoretical request is less actionable."
+    }
+  },
+  {
+    "id": "paper_02",
+    "quality": "strong",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 1,
+      "completeness": 1,
+      "constructiveness": 1,
+      "justification": "The review accurately summarizes the abstract's claims regarding the MS-CL framework, datasets, and performance metrics without introducing fabricated details. However, the review is incomplete because it cuts off mid-sentence in the Strengths section and entirely lacks a Weaknesses section, providing no critical assessment. It fails to offer any insightful critique beyond restating the abstract's motivation, and provides zero actionable suggestions or questions for the authors."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, as all claims regarding the method's components (projection heads, hierarchical loss) and results (Dice gains) are directly traceable to the abstract. It demonstrates insight by identifying non-obvious gaps not mentioned in the abstract, specifically the lack of computational overhead analysis for 3D volumes and the omission of negative sampling strategies. The review is complete, balancing praise for the ablation study with specific critiques regarding baseline comparisons and scalability. It provides constructive, actionable feedback by asking targeted questions about negative sampling and memory footprint, though the suggestion to compare with 'Meta-CL' appears slightly generic."
+    }
+  },
+  {
+    "id": "paper_03",
+    "quality": "strong",
+    "scores_a": {
+      "correctness": 1,
+      "insightfulness": 2,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review invents specific details not found in the abstract, such as claiming the evaluated models span 'five architectures and three training regimes' and that the augmentation involves 'random synonym swaps and sentence shuffling,' which constitutes fabrication. Insightfulness is low because the critique focuses on clarifying ambiguities rather than identifying non-obvious methodological flaws or unstated assumptions. Completeness is high as the review systematically addresses strengths and weaknesses across all abstract components. Constructiveness is strong, offering specific, actionable suggestions like clarifying the degradation metric relative to the baseline and defining the time horizon for temporal shifts."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 3,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate, as all claims regarding the five shift categories, 15-30% degradation, and 12 models are directly traceable to the abstract. It demonstrates insightfulness by identifying the lack of per-shift performance breakdowns, which is a valid methodological critique not explicitly stated by the authors. The review is complete, balancing the strengths of the benchmark's taxonomy with specific weaknesses regarding missing methodological details and model scope. It is highly constructive, asking specific questions about augmentation operations and requesting per-shift performance tables to improve the paper's clarity."
+    }
+  },
+  {
+    "id": "paper_04",
+    "quality": "strong",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 2,
+      "completeness": 4,
+      "constructiveness": 3,
+      "justification": "The review is factually accurate, with all summary points and identified weaknesses directly traceable to the abstract text. Insightfulness is low because the identified weaknesses (vague graph construction, missing GNN details, lack of baseline comparisons) are obvious omissions that any reader would notice, rather than deep critiques of assumptions or experimental design. Completeness is high as the review balances specific strengths (motivation, practicality) against relevant weaknesses across methodology and evaluation. Constructiveness is average; while the questions are clear, they function more as a request for missing details than providing deep actionable advice for improving the underlying research."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate, strictly adhering to the abstract's claims regarding the 8-14 point recall gain, efficiency metrics, and compatibility with standard retrievers. It demonstrates insight by identifying the lack of graph construction details and missing ablation studies, which are critical gaps not explicitly mentioned in the abstract. The review is complete, balancing the reported strengths with specific methodological weaknesses, and offers constructive, actionable feedback through targeted questions about the extraction pipeline and ablation studies."
+    }
+  },
+  {
+    "id": "paper_05",
+    "quality": "strong",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate, strictly adhering to the abstract's claims regarding the 1.8/1.4 accuracy improvements and the 20% efficiency gain without inventing details. It demonstrates strong insight by identifying non-obvious concerns such as the computational overhead of proxy models and potential bias introduced by the curriculum, which are not mentioned in the abstract. The review is complete, balancing praise for the 'drop-in' nature of the method with critiques regarding missing ablations and statistical significance. It offers specific, actionable suggestions, such as quantifying the sampling cost and summarizing ablation findings to improve the paper's quality."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate and strictly traces all claims to the abstract, such as the specific accuracy improvements and the 20% efficiency gain. It demonstrates strong insightfulness by identifying non-obvious gaps like the lack of ablation studies for complexity components and the ambiguity of 'training steps' versus wall-clock time, which are not mentioned in the abstract. The review is complete, balancing practical novelty and resource contributions against methodological weaknesses, and offers constructive, actionable feedback through specific questions about proxy model validation and computational overhead."
+    }
+  },
+  {
+    "id": "paper_06",
+    "quality": "borderline",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and strictly adheres to the content of the abstract, avoiding any fabrication of results. It demonstrates strong insightfulness by identifying non-obvious gaps, such as the lack of baseline comparisons to other self-refinement methods and the omission of computational cost analysis, which the abstract does not address. The review is complete, offering a balanced assessment of strengths and weaknesses across methodology, results, and limitations. It is highly constructive, providing a detailed table of actionable fixes and even a revised abstract example to demonstrate specific improvements."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate, correctly identifying the framework, benchmarks, models, and findings (3-7% gains, regressions) directly from the abstract. It demonstrates insightfulness by identifying the need for ablations against prompt length and self-consistency, issues not explicitly mentioned in the abstract. The review is complete, balancing the novelty of the adversarial approach against methodological opacity and missing statistical rigor. It is highly constructive, offering specific actionable advice on adding significance tests and comparing against stronger baselines like self-consistency."
+    }
+  },
+  {
+    "id": "paper_07",
+    "quality": "borderline",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 5,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually grounded, accurately reflecting the abstract's claims about LLaMA-2 7B and the 30% parameter reduction without inventing details. It demonstrates high insightfulness by identifying non-obvious ambiguities, such as the granularity of routing (per-token vs. per-example) and the lack of a static MoE baseline for comparison. The review is complete, balancing praise for the novelty with a comprehensive table of weaknesses covering methodology, evaluation precision, and scalability. Finally, it is highly constructive, offering a full rewrite of the abstract to demonstrate exactly how to implement the suggested clarifications."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and traces all claims regarding the method (GGAS), model size (LLaMA-2 7B), and results (30% reduction, GLUE/SuperGLUE) directly to the abstract. It demonstrates strong insight by identifying the potential issue of gradient noise and instability, which is a non-obvious theoretical risk not mentioned in the abstract. The review is complete, balancing the novel routing mechanism strength against specific weaknesses in evaluation scope and lack of quantitative evidence. It is highly constructive, offering actionable suggestions such as testing on larger models and analyzing routing stability across epochs."
+    }
+  },
+  {
+    "id": "paper_08",
+    "quality": "borderline",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 5,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is strictly grounded in the abstract, accurately identifying the method (TCR), metrics (warped FID), and evaluation setup without fabrication. It demonstrates high insightfulness by raising non-obvious concerns such as the potential impact of optical flow noise on the loss function and the lack of comparison to other temporal consistency techniques, which are not mentioned in the abstract. The review is complete, balancing praise for novelty and practicality with specific critiques regarding missing implementation details and baseline comparisons. Constructiveness is strong, offering actionable suggestions like defining 'warped FID' precisely and quantifying 'minimal' impact, though it ends mid-sentence."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, with all claims about the method (flow-based warping), metrics (warped-FID), and results (25% reduction) traceable to the abstract. It identifies non-obvious issues such as the computational cost and error propagation of the optical flow dependency, which are unstated in the abstract. The review is complete, balancing clear strengths against three distinct weaknesses regarding scope, dependencies, and metrics. It offers constructive value through specific questions about failure cases and scaling, though suggestions for alternative metrics are somewhat standard."
+    }
+  },
+  {
+    "id": "paper_09",
+    "quality": "borderline",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually grounded, accurately reflecting the abstract's claims about benchmarks (Continual World, Meta-World) and metrics (12%/8% gains) without fabrication. It identifies non-obvious issues such as the computational overhead of the task-identification module and the vague methodology for Fisher matrix estimation, which are not explicitly detailed in the abstract. The review is complete, balancing clear strengths like the 'novel combination' with specific weaknesses regarding missing implementation details. It is highly constructive, offering a concrete revised abstract and specific actionable fixes like defining 'forward transfer' and clarifying the Fisher estimation process."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review's claims are fully traceable to the abstract, accurately citing the 12% and 8% gains, 94% accuracy, and the core methodology without fabrication. It demonstrates insightfulness by identifying non-obvious gaps such as the lack of memory overhead analysis and the impact of task-identification errors, which are not mentioned in the abstract. The review is complete, balancing strengths like improved Fisher estimation with weaknesses regarding missing ablations and scalability. It is highly constructive, offering specific actionable requests for ablation studies and clarifications on the training of the task-identification module."
+    }
+  },
+  {
+    "id": "paper_10",
+    "quality": "borderline",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and strictly adheres to the content of the abstract, such as correctly citing the 1.8x throughput gain and questioning the undefined 'P50 latency target'. It demonstrates insightfulness by identifying non-obvious gaps, such as the lack of a formal definition for 'speculation compatibility' and the missing baseline details for the evaluation. The review is complete, systematically covering strengths and weaknesses across motivation, methodology, evaluation, and clarity. It is highly constructive, offering specific actionable advice like defining the compatibility metric and specifying the workload used."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, correctly citing the specific throughput gains (1.8x, 1.3x) and the model used (LLaMA-2 13B) directly from the abstract. It identifies non-obvious issues such as the lack of statistical rigor regarding point estimates and the potential scheduling overhead not mentioned in the abstract. The review is complete, balancing clear strengths like practical relevance with specific weaknesses like the lack of ablation studies. It offers constructive, actionable feedback, specifically requesting an ablation study to separate component benefits and asking for performance data on tail latency."
+    }
+  },
+  {
+    "id": "paper_11",
+    "quality": "weak",
+    "scores_a": {
+      "correctness": 1,
+      "insightfulness": 1,
+      "completeness": 1,
+      "constructiveness": 1,
+      "justification": "The review is empty, providing no text to evaluate for factual accuracy or correctness, resulting in a minimum score. It offers zero insight into the paper's methods or claims and fails to identify any issues, obvious or otherwise. The review is wholly incomplete as it addresses neither strengths nor weaknesses, and it provides no suggestions or feedback for the authors."
+    },
+    "scores_b": {
+      "correctness": 2,
+      "insightfulness": 3,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review scores low on correctness because it falsely claims the paper provides 'no results on CIFAR-100 or ImageNet,' directly contradicting the abstract which explicitly mentions testing on 'CIFAR-10, CIFAR-100, and a subset of ImageNet.' Insightfulness is average, as the reviewer correctly identifies the lack of ablation studies and theoretical formalization, though they missed that the missing results were likely in the full text rather than omitted entirely. Completeness is high because the review covers strengths, weaknesses, and methodology; constructiveness is strong due to specific requests for ablation studies and parameter analysis."
+    }
+  },
+  {
+    "id": "paper_12",
+    "quality": "weak",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and bases all its critiques on information present in or omitted from the abstract, such as the lack of specific metrics or evaluation criteria. It demonstrates strong insightfulness by identifying non-obvious gaps, such as the potential for bias in manually constructed dialogue trees and the need to justify model selection, which are not explicitly addressed in the abstract. The review is complete, offering a balanced assessment of strengths like novelty and reproducibility alongside detailed weaknesses. Finally, it is highly constructive, providing specific, actionable remedies for each identified weakness, such as suggesting the inclusion of inter-annotator agreement scores to mitigate bias concerns."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 3,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, strictly adhering to the abstract's claims about the framework, models, and findings without inventing details. It demonstrates insight by identifying the critical absence of quantitative evaluation metrics, a necessary detail only implied by the abstract's qualitative description of 'failure.' The review is complete, balancing praise for the novel paradigm against specific concerns regarding model scope, metrics, and dataset details. It is constructive, offering actionable questions about metric aggregation and topic selection, though suggestions for the dataset release are somewhat generic."
+    }
+  },
+  {
+    "id": "paper_13",
+    "quality": "weak",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 5,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually grounded, accurately identifying that the abstract omits critical details like architecture specifics and baseline comparisons, and correctly noting that adversarial debiasing is an established technique. It is highly insightful, identifying non-obvious issues such as the lack of statistical significance testing and the discrepancy between the 'comprehensive solution' claim and the limited tabular datasets used. The review is complete, offering a balanced assessment of the abstract's clarity and relevance while systematically critiquing the vague methodology, limited evaluation, and over-stated contributions. It is highly constructive, providing specific, actionable recommendations such as reporting confidence intervals, testing on non-tabular data, and explicitly contrasting the method with prior work like Zhang et al."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate, correctly identifying the method, datasets, and claims from the abstract without fabrication. It demonstrates insightfulness by identifying the absence of baseline comparisons and the overstatement of 'comprehensive solution'\u2014issues not explicitly acknowledged in the abstract. The review is complete, balancing the strength of the empirical claim against weaknesses in scope and reproducibility. It is highly constructive, offering specific actionable steps such as adding baselines, reporting hyperparameters, and evaluating multiple fairness metrics."
+    }
+  },
+  {
+    "id": "paper_14",
+    "quality": "weak",
+    "scores_a": {
+      "correctness": 1,
+      "insightfulness": 1,
+      "completeness": 1,
+      "constructiveness": 1,
+      "justification": "The review is truncated mid-sentence in the first row of the table, making it impossible to evaluate any criterion meaningfully. There is no content to verify for correctness, no insights to assess, and no coverage of strengths or weaknesses. Consequently, it offers zero actionable suggestions or feedback to the authors."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 5,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review strictly adheres to the abstract's content, accurately summarizing the five datasets and reported agreement rates without fabricating details. It demonstrates high insightfulness by identifying critical missing controls, such as the lack of human inter-annotator agreement baselines and the absence of bias assessment, which are not mentioned in the abstract. The review is complete, balancing the empirical scope against methodological gaps in metrics and error analysis, and provides constructive, actionable feedback by asking specific questions about agreement quantification and qualitative error analysis."
+    }
+  },
+  {
+    "id": "paper_15",
+    "quality": "weak",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually grounded, identifying strengths and weaknesses strictly based on the abstract without inventing non-existent results. It is insightful, correctly noting the absence of the search space definition, energy estimator accuracy, and the specific formulation of the energy constraint, which are critical details missing from the original text. The review is complete, balancing praise for the dataset contribution with a comprehensive breakdown of missing methodological and evaluation details. It is highly constructive, offering specific fixes for every identified weakness and providing a concrete revised abstract example."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and strictly traces claims like the 20% energy reduction and 500 operator configurations to the abstract without fabrication. It demonstrates insightfulness by identifying the unstated risk of energy predictor generalization to unseen hardware, a non-obvious issue not explicitly raised in the abstract. The review is complete, balancing strengths like the dataset release against specific methodological and evaluation gaps. It is highly constructive, asking targeted questions about the optimization formulation and suggesting specific validation experiments like cross-validation."
+    }
+  },
+  {
+    "id": "paper_16",
+    "quality": "flawed_but_interesting",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 3,
+      "completeness": 4,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate, correctly identifying the two-stage process, datasets used, and the specific metric claims (40% reduction, 88% retention) without introducing fabricated details. It demonstrates insight by identifying the ambiguity of the term 'confabulation' and noting the missing baseline for the percentage claims, which are gaps not explicitly stated in the abstract. The review is complete, balancing the praise for the intuitive solution with specific critiques regarding definitions and methodology, though the evaluation section is cut off. It offers constructive, actionable advice by suggesting the authors clarify the term 'confabulation' and explain the prompt design mechanics."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 3,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and strictly traces all claims to the abstract, such as the 40% confabulation reduction and the 'mixed results' of recalibration strategies. It demonstrates insightfulness by identifying the absence of standard calibration metrics (ECE) and the ambiguity of the term 'useful responses,' which are critical evaluation gaps not explicitly detailed in the abstract. The review is complete, balancing praise for motivation and empirical breadth against specific weaknesses in metric definitions and analysis depth. It is highly constructive, offering actionable requests for calibration curves and precise definitions of key metrics."
+    }
+  },
+  {
+    "id": "paper_17",
+    "quality": "flawed_but_interesting",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 5,
+      "justification": "The review is factually accurate and strictly traces its claims to the provided abstract, such as the specific accuracy gains and the requirement for phonological expertise. It demonstrates strong insightfulness by identifying non-obvious gaps, such as the lack of baseline absolute numbers and the ambiguity regarding whether the feature mapping is hand-crafted or learned. The review is complete, systematically covering strengths and weaknesses across motivation, methodology, evaluation, and limitations in a structured table. It is highly constructive, offering specific actionable advice like defining 'low-resource' with quantitative criteria and suggesting the inclusion of baseline accuracy figures."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 3,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate and traces all claims, such as the specific accuracy improvements and the languages tested, directly to the abstract. It identifies the non-obvious limitation regarding the lack of ablation studies and comparisons to other alignment methods, which are not mentioned in the abstract, though it partially overlaps with the authors' admitted limitation regarding expert knowledge. The review is complete, balancing the novel contribution and empirical results against methodological and scalability weaknesses. It offers specific, actionable advice by suggesting ablation studies and comparisons to unsupervised methods like adversarial learning."
+    }
+  },
+  {
+    "id": "paper_18",
+    "quality": "flawed_but_interesting",
+    "scores_a": {
+      "correctness": 5,
+      "insightfulness": 1,
+      "completeness": 2,
+      "constructiveness": 1,
+      "justification": "The review is factually accurate and traces all claims, such as the benchmark size and model range, directly to the abstract. However, it fails to offer any insight beyond the abstract's own text, merely restating the 'phase transition' finding without identifying missing controls or unstated assumptions. The review is incomplete as it lists only strengths and lacks a corresponding section detailing weaknesses or limitations. Finally, it lacks constructiveness, providing no specific actionable suggestions for improvement and ending abruptly in the middle of a sentence."
+    },
+    "scores_b": {
+      "correctness": 5,
+      "insightfulness": 4,
+      "completeness": 5,
+      "constructiveness": 4,
+      "justification": "The review is factually accurate and strictly traces its claims to the provided abstract, such as the 30B parameter transition and the probing methodology. It demonstrates insightfulness by identifying the lack of a formal definition for 'spatial reasoning' and questioning the causal validity of the probing analysis, issues not explicitly detailed in the abstract. The review is complete, balancing praise for the benchmark's design with specific criticisms regarding task diversity and probing interpretation, and offers constructive, actionable questions regarding statistical tests and counter-factual probing."
+    }
+  }
+]
